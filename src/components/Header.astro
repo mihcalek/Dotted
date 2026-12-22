@@ -1,0 +1,24 @@
+---
+import ThemeToggle from "../components/ThemeToggleButton.astro";
+---
+
+<header class="w-full py-8 grid grid-cols-3 place-items-center">
+    <div></div>
+
+    <nav>
+        <span class="font-pixel text-2xl"><</span>
+
+        <a href="/" class="p-4">HOME</a>
+
+        <span class="font-pixel text-2xl">:</span>
+        
+        <a href="/about" class="p-4">ABOUT</a>
+        
+        <span class="font-pixel text-2xl">></span>
+
+    </nav>
+    
+    <div class="justify-self-end">
+        <ThemeToggle />
+    </div>
+</header>

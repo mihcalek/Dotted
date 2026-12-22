@@ -1,10 +1,12 @@
 ---
 import BaseHead from "./BaseHead.astro";
+import Header from "../components/Header.astro"
 ---
 
 
 <BaseHead>
-    <body class="flex flex-col mx-auto min-h-screen max-w-3xl">
+    <body class="min-h-screen max-w-3xl flex flex-col mx-auto">
+        <Header />
         <slot />
     </body>
 </BaseHead>
