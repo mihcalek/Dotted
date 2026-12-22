@@ -12,15 +12,15 @@ import { Sun, Moon } from "@lucide/astro";
 </button>
 
 <script>
-    type Theme = "light" | "dark";
+    type Theme = "light" | "dark"
 
     const toggleButton = document.getElementById(
         "theme-toggle",
-    ) as HTMLButtonElement | null;
+    ) as HTMLButtonElement | null
 
     toggleButton?.addEventListener("click", (): void => {
-        const isDark: boolean = document.documentElement.classList.toggle("dark");
-        const nextTheme: Theme = isDark ? "dark" : "light";
-        localStorage.setItem("theme", nextTheme);
+        const isDark: boolean = document.documentElement.classList.toggle("dark")
+        const nextTheme: Theme = isDark ? "dark" : "light"
+        localStorage.setItem("theme", nextTheme)
     });
 </script>

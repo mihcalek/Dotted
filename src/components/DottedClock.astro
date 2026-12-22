@@ -1,0 +1,27 @@
+---
+
+---
+
+<section id="sectionContainer" class="w-full">
+    <span id="DottedClock" class="w-full flex font-pixel ">00:00:00</span>
+</section>
+
+<script>
+    const clockEl = document.getElementById("DottedClock") as HTMLButtonElement | null
+
+    if(clockEl){
+        const updateClock = () => {
+            const now: Date = new Date()
+            const hours: string = String(now.getHours()).padStart(2, "0")
+            const minutes: string = String(now.getMinutes()).padStart(2, "0")
+            const seconds: string = String(now.getSeconds()).padStart(2, "0")
+
+            clockEl.textContent = `${hours} : ${minutes} : ${seconds}`
+        }
+        
+        updateClock()
+        setInterval(updateClock, 1000)
+    }
+
+
+</script>
