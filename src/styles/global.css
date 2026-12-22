@@ -1,9 +1,14 @@
+/* IMPORT FONTS Noto Serif | Bitcount Grid Single  */
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Bitcount+Grid+Single:wght,CRSV@100..900,0&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
 @import "tailwindcss";
+
 
 :root {
     --surface: #FFFFFF;
     --text-primary: #111111;
     --text-muted: #3A3A3A;
+    
 }
 
 .dark {
@@ -13,10 +18,21 @@
 }
 
 @theme inline {
+
     /* COLORS */
     --color-*: initial;
 
     --color-surface: var(--surface);
     --color-text-primary: var(--text-primary);
     --color-text-muted: var(--text-muted);
+
+      /* FONTS */
+    --font-serif: "Noto Serif", serif;
+    --font-pixel: "Bitcount Grid Single", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-text-primary font-serif;
+  }
 }
