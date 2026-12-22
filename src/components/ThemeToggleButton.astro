@@ -1,0 +1,26 @@
+---
+import { Sun, Moon } from "@lucide/astro";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="w-8 h-8 flex justify-center items-center hover:opacity-80 transition cursor-pointer"
+>
+  <Moon class="block dark:hidden" />
+  <Sun class="hidden dark:block" />
+</button>
+
+<script>
+    type Theme = "light" | "dark";
+
+    const toggleButton = document.getElementById(
+        "theme-toggle",
+    ) as HTMLButtonElement | null;
+
+    toggleButton?.addEventListener("click", (): void => {
+        const isDark: boolean = document.documentElement.classList.toggle("dark");
+        const nextTheme: Theme = isDark ? "dark" : "light";
+        localStorage.setItem("theme", nextTheme);
+    });
+</script>

@@ -10,6 +10,19 @@ import '../styles/global.css';
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Dotted</title>
+
+        <script is:inline>
+            const theme = (() => {
+            if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+                return localStorage.getItem("theme");
+            }
+            return window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+            })();
+
+            document.documentElement.classList.toggle("dark", theme === "dark");
+        </script>
 	</head>
 	
     <slot />
