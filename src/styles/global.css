@@ -13,8 +13,8 @@
 }
 
 .dark {
-    --surface: #111111;
-    --text-primary: #FFFFFF;
+    --surface: #000000;
+    --text-primary: #EEEEEE;
     --text-muted: #A3A3A3;
 }
 
