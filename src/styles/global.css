@@ -7,13 +7,14 @@
 
 :root {
     --surface: #FFFFFF;
+    --surface-elevation: #cbcbcb;
     --text-primary: #111111;
-    --text-muted: #525252;
-    
+    --text-muted: #5c5c5c;
 }
 
 .dark {
     --surface: #000000;
+    --surface-elevation: #333333;
     --text-primary: #EEEEEE;
     --text-muted: #8b8b8b;
 }
@@ -24,6 +25,7 @@
     --color-*: initial;
 
     --color-surface: var(--surface);
+    --color-surface-elevation: var(--surface-elevation);
     --color-text-primary: var(--text-primary);
     --color-text-muted: var(--text-muted);
 

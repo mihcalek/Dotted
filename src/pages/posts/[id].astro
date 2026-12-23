@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content"
+import DefaultLayout from "../../layouts/DefaultLayout.astro";
+
+export interface Props {
+  post: CollectionEntry<"posts">
+  prev: CollectionEntry<"posts"> | null
+  next: CollectionEntry<"posts"> | null
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+
+  return posts
+    .map((post, index) => ({
+      params: { id: post.id },
+      props: {
+        post,
+        prev: posts[index - 1],
+        next: posts[index + 1],
+      },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+---
+
+<DefaultLayout>
+    <span class="text-text-muted">{post.data.category}</span>
+    <h1 class="font-pixel">{post.data.title}</h1>
+    <span>{post.data.description}</span>
+
+    <Content />
+</DefaultLayout>

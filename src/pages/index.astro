@@ -1,14 +1,18 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro';
-import ThemeToggleButton from '../components/ThemeToggleButton.astro'
 import DottedClock from '../components/DottedClock.astro';
+import { getCollection } from 'astro:content';
+
+
+const posts = await getCollection('posts')
+
 ---
 
 <DefaultLayout>
 	<DottedClock />
 
 	<section class="mt-4">
-		<h1 class="font-pixel text-text-muted">Hello, friend</h1>
+		<h1 class="font-pixel">Hello, friend</h1>
 		<span>
 			I'm Mihca and I hate how modern internet makes me numb and wastes my time. 
 			<br><br>
@@ -21,14 +25,18 @@ import DottedClock from '../components/DottedClock.astro';
 	<section class="mt-8">
 		<div>
 			<span class="text-text-muted text-sm -ml-0.25">HOW I SPEND MY TIME</span>
-			<h2 class="font-pixel">Projects (wip)</h2>
+			<h2 class="font-pixel">Projects</h2>
 		</div>
 		
-		<ul class="list-style-type:disc">
-			<li>Project</li>
-			<li>Project</li>
-			<li>Project</li>
-			<li>Project</li>
+		<ul>
+			{posts.map(post => (
+				<li>
+					<a href={`/posts/${post.id}`} class="w-full flex justify-between items-center py-2">
+						<span> {post.data.title} </span>
+						<span> {post.data.category} </span>
+					</a>
+				</li>
+			))}
 		</ul>
 	</section>
 </DefaultLayout>
