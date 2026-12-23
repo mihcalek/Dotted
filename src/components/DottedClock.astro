@@ -3,20 +3,47 @@
 ---
 
 <section id="sectionContainer" class="w-full">
-    <span id="DottedClock" class="w-full flex font-pixel ">00:00:00</span>
+    <svg viewBox="0 0 736 150" class="w-fulld h-auto">
+        <text 
+            id="dottedClock"
+            y="50%"
+            dominant-baseline="middle"
+            fill="currentColor"
+            class="font-pixel text-[139px]"
+            lengthAdjust="spacingAndGlyphs"
+            >
+            <tspan id="clockHours">12</tspan>
+            <tspan id="clockColon" dx="20">:</tspan>
+            <tspan id="clockMinutes" dx="20">00</tspan>
+            <tspan id="clockColon" dx="20">:</tspan>
+            <tspan id="clockSeconds" dx="20">12</tspan>
+        </text>
+    </svg>
 </section>
 
 <script>
-    const clockEl = document.getElementById("DottedClock") as HTMLButtonElement | null
+    const clockEl = document.getElementById("dottedClock") as HTMLElement | null
+    const hoursEl = document.getElementById("clockHours") as HTMLElement | null
+    const minutesEl = document.getElementById("clockMinutes") as HTMLElement | null
+    const secondsEl = document.getElementById("clockSeconds") as HTMLElement | null
+    const colonEl = document.getElementById("clockColon") as HTMLElement | null
 
-    if(clockEl){
+    const allClockElsAvailable = clockEl && hoursEl && minutesEl && secondsEl && colonEl
+
+    let useDots = false
+
+    if(allClockElsAvailable){
         const updateClock = () => {
             const now: Date = new Date()
             const hours: string = String(now.getHours()).padStart(2, "0")
             const minutes: string = String(now.getMinutes()).padStart(2, "0")
             const seconds: string = String(now.getSeconds()).padStart(2, "0")
 
-            clockEl.textContent = `${hours} : ${minutes} : ${seconds}`
+            hoursEl.textContent = hours
+            minutesEl.textContent = minutes
+            secondsEl.textContent = seconds
+
+            useDots = !useDots
         }
         
         updateClock()
