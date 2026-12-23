@@ -15,7 +15,7 @@
 .dark {
     --surface: #000000;
     --text-primary: #EEEEEE;
-    --text-muted: #A3A3A3;
+    --text-muted: #8b8b8b;
 }
 
 @theme inline {
