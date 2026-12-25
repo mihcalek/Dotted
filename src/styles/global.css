@@ -37,7 +37,7 @@
 
 @layer base {
     body {
-        @apply bg-surface text-text-primary font-serif mb-[26rem];
+        @apply bg-surface text-text-primary font-serif pb-[26rem] px-[1.5rem];
     }
 
     h1 {
