@@ -33,6 +33,7 @@
       /* FONTS */
     --font-serif: "Noto Serif", serif;
     --font-pixel: "Bitcount Grid Single", monospace;
+    --font-monocraft: var(--font-monocraft), monospace;
 }
 
 @layer base {

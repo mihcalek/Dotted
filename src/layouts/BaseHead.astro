@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 ---
 
 <html lang="en">
@@ -10,6 +11,8 @@ import '../styles/global.css';
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Dotted</title>
+
+        <Font cssVariable="--font-monocraft" preload />
 
         <script is:inline>
             const theme = (() => {
