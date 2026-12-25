@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Bitcount+Grid+Single:wght,CRSV@100..900,0&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
 
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
 
@@ -36,7 +37,7 @@
 
 @layer base {
     body {
-        @apply bg-surface text-text-primary font-serif;
+        @apply bg-surface text-text-primary font-serif mb-[26rem];
     }
 
     h1 {

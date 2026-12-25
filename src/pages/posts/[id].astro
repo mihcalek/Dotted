@@ -30,7 +30,10 @@ const { Content } = await render(post);
 <DefaultLayout>
     <span class="text-text-muted">{post.data.category}</span>
     <h1 class="font-pixel">{post.data.title}</h1>
-    <span>{post.data.description}</span>
+    <span class="prose prose-slate dark:prose-invert my-4">{post.data.description}</span>
 
-    <Content />
+    <article class="prose prose-slate dark:prose-invert max-w-none prose-h1:font-pixel prose-h1:font-normal prose-h2:font-pixel prose-h2:font-normal prose-h3:font-pixel prose-h3:font-normal">
+      <Content />
+    </article>
+    
 </DefaultLayout>
