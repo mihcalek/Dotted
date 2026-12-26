@@ -28,7 +28,7 @@ const { Content } = await render(post);
 ---
 
 <DefaultLayout>
-    <span class="font-pixel font-light">{post.data.category}</span>
+    <span class="font-pixel font-light">{post.data.category} - {post.data.datePublished.toLocaleDateString('pl-PL')} </span>
     <h1 class="font-pixel">{post.data.title}</h1>
     <span class="prose prose-slate dark:prose-invert my-4">{post.data.description}</span>
 

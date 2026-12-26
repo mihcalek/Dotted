@@ -39,7 +39,7 @@
 /* TailwindCSS typography plugin */
 .prose {
     h1 {
-        @apply text-4xl font-pixel font-semibold
+        @apply text-4xl font-pixel font-semibold;
     }
 
     h2 {
@@ -50,6 +50,9 @@
         @apply text-2xl font-pixel font-normal;
     }
 
+    code {
+        @apply font-monocraft;
+    }
 }
 
 @layer base {
@@ -58,12 +61,12 @@
     }
 
     h1 {
-        @apply text-4xl font-pixel font-medium;
+        @apply text-4xl font-pixel font-medium mb-4;
         text-shadow: 0px 0px 2px var(--text-primary);
     }
 
     h2 {
-        @apply text-3xl font-pixel  font-medium;
+        @apply text-3xl font-pixel  font-medium mb-2;
     }
 
     h3 {

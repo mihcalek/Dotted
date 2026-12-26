@@ -1,7 +1,8 @@
 ---
-title: Unicode braille from image
-description: Creating simple C program to turn PNGs into unicode braille characters.
-category: PROJECT
+title: "Unicode braille from image"
+description: "Creating simple C program to turn PNGs into unicode braille characters."
+category: "PROJECT"
+datePublished: 2026-07-12
 ---
 
 ```
