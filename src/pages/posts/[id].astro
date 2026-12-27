@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content"
 import DefaultLayout from "../../layouts/DefaultLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 
 export interface Props {
   post: CollectionEntry<"posts">
@@ -28,9 +29,12 @@ const { Content } = await render(post);
 ---
 
 <DefaultLayout>
-    <span class="font-pixel font-light">{post.data.category} - {post.data.datePublished.toLocaleDateString('pl-PL')} </span>
-    <h1 class="font-pixel">{post.data.title}</h1>
-    <span class="prose prose-slate dark:prose-invert my-4">{post.data.description}</span>
+    <PageHeader 
+      title={post.data.title}
+      description={post.data.description}
+      category={post.data.category}
+      datePublished={post.data.datePublished}
+      />
 
     <article class="prose prose-slate dark:prose-invert max-w-none">
       <Content />

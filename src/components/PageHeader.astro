@@ -1,0 +1,20 @@
+---
+
+interface Props {
+    title: string;
+    description?: string;
+    category?: string;
+    datePublished?: Date;
+}
+
+const {title, description, category, datePublished} = Astro.props;
+
+const formattedDate = datePublished?.toLocaleDateString('pl-PL')
+
+---
+
+<header>
+    <span class="font-pixel font-light">{category}{datePublished ? " - " + formattedDate : ""} </span>
+    <h1 class="font-pixel">{title}</h1>
+    <span class="prose prose-slate dark:prose-invert my-4">{description}</span>
+</header>
