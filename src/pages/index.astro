@@ -2,6 +2,7 @@
 import DefaultLayout from '../layouts/DefaultLayout.astro';
 import DottedClock from '../components/DottedClock.astro';
 import { getCollection } from 'astro:content';
+import PostList from '../components/PostList.astro';
 
 
 const posts = (await getCollection('posts')).sort(
@@ -24,30 +25,10 @@ const posts = (await getCollection('posts')).sort(
 	</section>
 
 	<section class="mt-8">
-		<div>
-			<span class="ml-0.2 font-pixel font-light">HOW I SPEND MY TIME</span>
-			<h2 class="">Projects</h2>
-		</div>
-		
-		<ul>
-			{posts.map((post, index) => {
-
-				const postPubYear = post.data.datePublished.getFullYear()
-				const prevPostYear = index > 0 ? posts[index - 1].data.datePublished.getFullYear() : null
-        		const isSameYear = postPubYear === prevPostYear
-
-				return (
-					<li class="hover:font-semibold">
-						<a href={`/posts/${post.id}`} class="w-full flex justify-between items-center py-2">
-							<div>
-								<span class:list={["font-pixel font-light", {invisible: isSameYear}]}> {postPubYear}</span>
-								<span class="ml-1"> {post.data.title} </span>
-							</div>
-							<span class="font-pixel font-light"> {post.data.category} </span>
-						</a>
-					</li>
-				)
-			})}
-		</ul>
+		<PostList 
+			headline='Posts'
+			eyebrowText='HOW I SPEND MY TIME'
+			posts={posts}
+			/>
 	</section>
 </DefaultLayout>

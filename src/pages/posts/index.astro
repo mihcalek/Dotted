@@ -1,0 +1,17 @@
+---
+import PostList from "../../components/PostList.astro";
+import { getCollection } from 'astro:content';
+import DefaultLayout from "../../layouts/DefaultLayout.astro";
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf()
+)
+---
+
+<DefaultLayout>
+    <PostList 
+    headline="Posts"
+    eyebrowText="HOW I SPEND MY TIME"
+    posts={posts}
+    />
+</DefaultLayout>
